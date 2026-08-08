@@ -9,7 +9,7 @@ int main()
         cin >> wt[i];
     for (int i = 0; i < n; i++)
         cin >> val[i];
-
+        
     int dp[n + 1][W + 1];
     for (int i = 0; i <= n; i++)
     {
