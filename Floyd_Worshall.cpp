@@ -19,9 +19,9 @@ int main()
         {
             for (int j = 0; j < n; j++)
             {
-                if(dis[i][k]+dis[j][k] < dis[i][j])
+                if(dis[i][k]+dis[k][j] < dis[i][j])
                 {
-                    dis[i][j] = dis[i][k] + dis[j][k];
+                    dis[i][j] = dis[i][k] + dis[k][j];
                 }
             }
         }
