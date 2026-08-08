@@ -1,30 +1,42 @@
 #include <bits/stdc++.h>
 using namespace std;
+struct Item
+{
+    int weight, value;
+};
+
+bool compare(Item a, Item b)
+{
+    double r1 = (double)a.value / a.weight;
+    double r2 = (double)b.value / b.weight;
+    return r1 > r2;
+}
+
 int main()
 {
-    int n = 3, W = 50;
-    int weight[] = {10, 20, 30};
-    int value[] = {60, 100, 120};
-    vector<pair<double, int>> v;
-    for (int i = 0; i < n; i++)
-        v.push_back({(double)value[i] / weight[i], i});
+    int n = 3;
+    int W = 50;
 
-    sort(v.begin(), v.end(), greater<>());
-    double total = 0;
-    for (int i = 0; i < n && W > 0; i++)
+    Item arr[] = {{10, 60}, {20, 100}, {30, 120}};
+
+    sort(arr, arr + n, compare);
+
+    double totalValue = 0.0;
+
+    for (int i = 0; i < n; i++)
     {
-        int idx = v[i].second;
-        if (weight[idx] <= W)
+        if (W >= arr[i].weight)
         {
-            W -= weight[idx];
-            total += value[idx];
+            W -= arr[i].weight;
+            totalValue += arr[i].value;
         }
         else
         {
-            total += value[idx] * ((double)W / weight[idx]);
+            totalValue += arr[i].value * ((double)W / arr[i].weight);
             break;
         }
     }
-    cout << "Maximum value = " << total;
+
+    cout << "Maximum value = " << totalValue << endl;
     return 0;
 }
